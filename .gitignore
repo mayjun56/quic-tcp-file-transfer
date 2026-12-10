@@ -228,3 +228,7 @@ __pycache__/
 *.pyc
 test_files/
 tcp/received/
+
+quic/received/
+quic/cert.pem
+quic/key.pem

@@ -1,80 +1,97 @@
-# quic-tcp-file-transfer
-High-Performance File Transfer System Using QUIC and TCP with Network Condition Analysis
 
-QUIC-Based High-Performance File Transfer System
+# QUIC 기반 고성능 파일 전송 및 네트워크 환경별 성능 분석 시스템
 
-1. Project Overview
+## 1. 프로젝트 소개
 
-Project Title: High-Performance File Transfer System Using QUIC and TCP with Network Condition Analysis
+본 프로젝트는 Python을 이용하여 TCP와 QUIC 기반 파일 전송 프로그램을 구현하고, 네트워크 환경 변화에 따른 전송 성능을 비교하는 시스템입니다.
 
-This project aims to develop a file transfer system using TCP and QUIC protocols and analyze their performance under different network conditions.
+## 2. 개발 환경
 
-The system will support file transmission between a client and a server. It will also measure transfer time, throughput, and file integrity to compare the performance of TCP and QUIC.
+- OS: Windows
+- Language: Python 3.12
+- IDE: Visual Studio Code
+- Database: 사용하지 않음
+- Libraries: aioquic, cryptography, matplotlib
+- Network Testing Tool: Clumsy
+- Version Control: Git / GitHub
 
-2. Project Objectives
+## 3. 주요 기능
 
-Implement a TCP-based file transfer system.
+- TCP 기반 파일 전송
+- QUIC 기반 파일 전송
+- 10MiB 테스트 파일 전송
+- 전송 시간 및 속도 측정
+- 네트워크 지연 및 패킷 손실 환경 실험
+- CSV 결과 저장
+- 성능 비교 그래프 생성
 
-Implement a QUIC-based file transfer system.
+## 4. 프로젝트 실행 방법
 
-Measure file transfer time and throughput.
+### TCP 서버 실행
 
-Verify file integrity using SHA-256.
+```bash
+python tcp/benchmark_server.py
+```
 
-Compare performance under different network conditions.
+### TCP 클라이언트 실행
 
-Visualize experimental results.
+다른 터미널에서 실행합니다.
 
-3. Technologies
+```bash
+python tcp/benchmark_client.py
+```
 
-Programming Language: Python
+### QUIC 서버 실행
 
-Network Protocols: TCP, UDP, QUIC
+```bash
+python quic/server.py
+```
 
-QUIC Library: aioquic
+### QUIC 클라이언트 실행
 
-Data Analysis: Pandas
+다른 터미널에서 실행합니다.
 
-Visualization: Streamlit, Plotly
+```bash
+python quic/benchmark_client.py
+```
 
-Version Control: Git and GitHub
+### 결과 분석
 
-4. Planned System Architecture
+```bash
+python analyze_results.py
+```
 
-The system will consist of four main components:
+## 5. 성능 측정 결과
 
-Client: Sends files using TCP or QUIC.
+10MiB 파일을 각 환경에서 5회 전송하여 평균 전송 시간을 측정하였습니다.
 
-Server: Receives and stores transmitted files.
+| Network Condition | TCP (s) | QUIC (s) |
+|---|---:|---:|
+| Normal | 0.0333 | 2.4432 |
+| Lag 50ms | 14.8548 | 15.0411 |
+| Drop 1% | 0.1314 | 4.1378 |
+| Lag 100ms + Drop 1% | 16.5477 | 208.4149 |
 
-Performance Analyzer: Measures transfer time and throughput.
+## 6. 실험 결과 분석
 
-Dashboard: Visualizes and compares experimental results.
+기본 환경에서는 TCP의 전송 시간이 QUIC보다 짧았습니다.
 
-5. Experimental Plan
+지연 환경에서는 두 프로토콜 모두 전송 시간이 크게 증가하였으며, 비슷한 성능을 보였습니다.
 
-The performance of TCP and QUIC will be compared under the following conditions:
+패킷 손실 환경에서는 TCP와 QUIC 모두 기본 환경보다 전송 시간이 증가하였습니다.
 
-Normal network conditions
+지연과 패킷 손실을 동시에 적용한 복합 환경에서는 QUIC의 전송 시간이 크게 증가하였습니다.
 
-50 ms additional network delay
+본 실험은 Windows 로컬 환경에서 Python으로 구현한 프로그램을 측정한 결과이며, 실제 인터넷 환경에서의 일반적인 프로토콜 성능을 의미하지는 않습니다.
 
-1% packet loss
+## 7. 향후 개선 사항
 
-3% packet loss
+- 다양한 파일 크기에서 추가 성능 측정
+- 실제 네트워크 환경에서의 성능 비교
+- QUIC 성능 저하 원인 분석
+- 전송 결과 시각화 기능 개선
 
-Different file sizes will be used to evaluate the performance of each protocol.
+## 8. 실험 결과 파일
 
-6. Current Progress
+측정 데이터와 비교 그래프는 results 폴더에 저장됩니다.
 
-Status: Planning Stage
-
-The project topic and initial development plan have been established.
-
-Implementation and performance experiments have not started yet.
-
-7. Expected Results
-
-The project is expected to demonstrate how TCP and QUIC behave under different network conditions.
-
-Experimental results will be used to analyze the advantages and limitations of each protocol.
