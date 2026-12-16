@@ -3,12 +3,17 @@ import asyncio
 import ssl
 import struct
 import time
+import argparse
 from pathlib import Path
 
 from aioquic.asyncio import connect
 from aioquic.quic.configuration import QuicConfiguration
 
-HOST = "127.0.0.1"
+parser = argparse.ArgumentParser()
+parser.add_argument("--host", default="127.0.0.1")
+args = parser.parse_args()
+
+HOST = args.host
 PORT = 4433
 
 FILE_PATH = (
