@@ -144,7 +144,7 @@ Clumsy의 설정값은 실제 전송 구간의 지연 및 패킷 손실률과 �
 QUIC 전송을 5회 반복하려면 다음 명령어를 사용합니다.
 
 ```powershell
-1..5 | ForEach-Object { .\.venv\Scripts\python.exe quic/client.py --host 192.168.55.42 }
+.\.venv\Scripts\python.exe quic/benchmark_client.py --host 192.168.55.42
 ```
 
 `192.168.55.42`는 실험에 사용한 서버 주소입니다. 다른 네트워크에서는 서버 컴퓨터의 실제 IPv4 주소로 변경해야 합니다.
