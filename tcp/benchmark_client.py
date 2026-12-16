@@ -1,11 +1,15 @@
-
 import socket
 import struct
 import time
 import statistics
+import argparse
 from pathlib import Path
 
-HOST = "127.0.0.1"
+parser = argparse.ArgumentParser()
+parser.add_argument("--host", default="127.0.0.1")
+args = parser.parse_args()
+
+HOST = args.host
 PORT = 5001
 
 FILE_PATH = Path(__file__).parent.parent / "test_files" / "test_10MB.bin"
